@@ -1,0 +1,12 @@
+{
+  "name": "census-births",
+  "private": true,
+  "description": "Census tract data (child poverty, births proxy) for Dallas, Oakland, Spartanburg",
+  "scripts": {
+    "fetch": "node script/fetch_census.js",
+    "boundaries": "node script/download_boundaries.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}

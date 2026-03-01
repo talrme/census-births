@@ -1,0 +1,6 @@
+.env
+node_modules/
+data/*.csv
+data/*.json
+site/config.js
+.DS_Store

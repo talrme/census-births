@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Census Births – Tract Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="map" class="map"></div>
+
+  <div class="overlay overlay-title">
+    <h1 class="title">Child Poverty &amp; Births by Tract</h1>
+  </div>
+
+  <div class="overlay overlay-slider">
+    <label for="poverty-slider">Child poverty ≥ <strong id="threshold-value">20</strong>%</label>
+    <input type="range" id="poverty-slider" min="0" max="100" value="20" step="1" />
+  </div>
+
+  <div class="overlay overlay-totals">
+    <h2 class="totals-title">Births (past 12 mo)</h2>
+    <ul id="totals-list"></ul>
+  </div>
+
+  <button type="button" id="download-csv-btn" class="overlay overlay-download-csv">Download CSV</button>
+
+  <button type="button" id="settings-toggle" class="overlay overlay-settings" aria-expanded="false">⚙ Data</button>
+
+  <div id="sheet-config-wrap" class="overlay overlay-sheet-config" hidden>
+    <div class="sheet-config">
+      <label for="sheet-id">Sheet ID or URL</label>
+      <input type="text" id="sheet-id" placeholder="Sheet ID" />
+      <label for="sheet-name">Tab name</label>
+      <input type="text" id="sheet-name" placeholder="Tab name" value="All tracts" />
+      <label for="api-key">API key <small>(optional)</small></label>
+      <input type="password" id="api-key" placeholder="Leave empty for shared sheet" autocomplete="off" />
+      <button type="button" id="load-btn">Load</button>
+    </div>
+    <p class="hint-header">Share sheet with &quot;Anyone with the link can view&quot;. <a href="https://opensheet.elk.sh" target="_blank" rel="noopener">Opensheet</a> used when no key.</p>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
