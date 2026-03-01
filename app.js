@@ -246,18 +246,12 @@
 
   function initMap() {
     const view = getInitialView();
-    map = L.map('map', { minZoom: 9, maxZoom: 18 }).setView([view.lat, view.lng], view.zoom);
+    map = L.map('map').setView([view.lat, view.lng], view.zoom);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
       attribution: '&copy; OpenStreetMap, &copy; CARTO',
     }).addTo(map);
 
-    map.on('moveend', function () {
-      updateHashFromMap();
-      var view = getInitialView();
-      if (map.getZoom() < view.zoom - 1) {
-        map.setView([view.lat, view.lng], view.zoom, { animate: false });
-      }
-    });
+    map.on('moveend', updateHashFromMap);
     updateHashFromMap();
 
     const legend = L.control({ position: 'bottomright' });
